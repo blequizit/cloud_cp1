@@ -1,0 +1,43 @@
+2025-09-21 17:05:10,435 [INFO] - Iniciando pipeline de análise de clientes
+2025-09-21 17:05:11,473 [INFO] - Arquivo carregado com 10615 linhas e 16 colunas
+2025-09-21 17:05:13,020 [INFO] - Convertendo 'VL_TOTAL_CONTRATO' para float
+2025-09-21 17:05:13,694 [INFO] - Convertendo 'DT_ASSINATURA_CONTRATO' para inteiro (yyyymmdd)
+2025-09-21 17:05:14,627 [INFO] - Dataset com 10615 linhas e 16 colunas após conversões
+2025-09-21 17:05:27,545 [INFO] - Nulos removidos. Antes: 10615, Depois: 8819, Removidas: 1796
+2025-09-21 17:05:28,374 [INFO] - Aplicando Label Encoding nas variáveis categóricas
+2025-09-21 17:05:29,792 [INFO] - Padronizando variáveis numéricas com StandardScaler
+2025-09-21 17:05:31,340 [INFO] - Iniciando testes de clusterização com KMeans
+2025-09-21 17:05:32,145 [INFO] - Testando com k=2
+2025-09-21 17:05:34,223 [INFO] - k=2 -> silhouette score = 0.8437
+2025-09-21 17:05:34,224 [INFO] - Testando com k=3
+2025-09-21 17:05:36,173 [INFO] - k=3 -> silhouette score = 0.7491
+2025-09-21 17:05:36,173 [INFO] - Testando com k=4
+2025-09-21 17:05:38,448 [INFO] - k=4 -> silhouette score = 0.6932
+2025-09-21 17:05:38,448 [INFO] - Testando com k=5
+2025-09-21 17:05:40,568 [INFO] - k=5 -> silhouette score = 0.7432
+2025-09-21 17:05:40,568 [INFO] - Testando com k=6
+2025-09-21 17:05:42,505 [INFO] - k=6 -> silhouette score = 0.7013
+2025-09-21 17:05:42,506 [INFO] - Testando com k=7
+2025-09-21 17:05:44,743 [INFO] - k=7 -> silhouette score = 0.6778
+2025-09-21 17:05:44,743 [INFO] - Testando com k=8
+2025-09-21 17:05:47,101 [INFO] - k=8 -> silhouette score = 0.6920
+2025-09-21 17:05:47,101 [INFO] - Testando com k=9
+2025-09-21 17:05:49,244 [INFO] - k=9 -> silhouette score = 0.7248
+2025-09-21 17:05:49,244 [INFO] - Testando com k=10
+2025-09-21 17:05:51,342 [INFO] - k=10 -> silhouette score = 0.6934
+2025-09-21 17:05:51,343 [INFO] - Testando com k=11
+2025-09-21 17:05:53,657 [INFO] - k=11 -> silhouette score = 0.6642
+2025-09-21 17:05:53,658 [INFO] - Melhor número de clusters: k=2, silhouette=0.8437
+2025-09-21 17:05:55,386 [INFO] - Pipeline de clusterização concluído
+2025-09-21 17:05:55,979 [INFO] - Recarregando dataset original para adicionar coluna ds_cluster
+2025-09-21 17:05:56,570 [INFO] - Coluna ds_cluster adicionada ao dataset original
+2025-09-21 17:05:57,562 [INFO] - Arquivo final exportado: /data/dados_clientes_com_clusters.csv
+2025-09-21 17:05:57,563 [INFO] - Preparando conexão com Azure SQL para gravar resultado
+2025-09-21 17:05:59,723 [INFO] - Conexão OK com Azure SQL (SELECT 1 -> 1)
+2025-09-21 17:05:59,739 [INFO] - Limitando a carga para as primeiras 100 linhas.
+2025-09-21 17:05:59,758 [INFO] - Tabela CLIENTES_CLUSTERIZADOS (se existia) foi dropada.
+2025-09-21 17:06:00,040 [INFO] - Tabela CLIENTES_CLUSTERIZADOS criada com sucesso.
+2025-09-21 17:06:00,441 [INFO] - 100 linhas inseridas em CLIENTES_CLUSTERIZADOS.
+2025-09-21 17:06:01,290 [INFO] - Índice IDX_CLIENTES_CLUSTERIZADOS_DS_CLUSTER criado
+2025-09-21 17:06:01,989 [INFO] - Prévia dos dados inseridos (10 primeiras linhas):
+2025-09-21 17:06:02,001 [INFO] - Execução do main.py finalizada.
